@@ -1,0 +1,556 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 60px;
+  position: relative;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.logoIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(6, 214, 160, 0.4));
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #06d6a0, #118ab2, #7209b7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Search Section */
+.searchSection {
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.8s ease-out 0.15s both;
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  gap: 0;
+}
+
+.searchInputWrapper {
+  flex: 1;
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 18px;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 18px 20px 18px 52px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  color: var(--text-primary);
+  font-size: 17px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(20px);
+}
+
+.searchInput::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.searchInput:focus {
+  border-color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 30px rgba(6, 214, 160, 0.1);
+}
+
+.searchInput:focus ~ .searchIcon {
+  color: var(--accent-cyan);
+}
+
+.searchButton {
+  padding: 18px 32px;
+  background: var(--gradient-1);
+  border: none;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.searchButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(6, 214, 160, 0.3);
+}
+
+.searchButton:active {
+  transform: translateY(0);
+}
+
+.searchButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.searchHint {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.searchHintCode {
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+/* Loading */
+.loadingWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loadingText {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Error */
+.errorCard {
+  width: 100%;
+  max-width: 540px;
+  padding: 24px;
+  background: rgba(247, 37, 133, 0.08);
+  border: 1px solid rgba(247, 37, 133, 0.2);
+  border-radius: var(--radius-md);
+  text-align: center;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.errorText {
+  color: #f87171;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Flight Card */
+.flightCard {
+  width: 100%;
+  max-width: 700px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(24px);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+  box-shadow: var(--shadow-card);
+}
+
+/* Card Header */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, rgba(6, 214, 160, 0.06), rgba(17, 138, 178, 0.06));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.airlineInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flightNumber {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.airlineName {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.statusBadge {
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.statusOnTime {
+  background: rgba(6, 214, 160, 0.12);
+  color: #06d6a0;
+  border: 1px solid rgba(6, 214, 160, 0.25);
+}
+
+.statusDelayed {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.statusBoarding {
+  background: rgba(96, 165, 250, 0.12);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.statusEnRoute {
+  background: rgba(167, 139, 250, 0.12);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+/* Route Section */
+.routeSection {
+  padding: 36px 32px;
+}
+
+.route {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.locationBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.locationBlockLeft {
+  text-align: left;
+  animation: slideInLeft 0.6s ease-out 0.2s both;
+}
+
+.locationBlockRight {
+  text-align: right;
+  animation: slideInRight 0.6s ease-out 0.2s both;
+}
+
+.airportCode {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 6px;
+  background: var(--gradient-1);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cityName {
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.countryName {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Flight Path */
+.flightPath {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  min-width: 120px;
+  position: relative;
+}
+
+.pathLine {
+  width: 100%;
+  height: 2px;
+  background: var(--glass-border);
+  position: relative;
+  margin: 12px 0;
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.pathLineFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--gradient-1);
+  border-radius: 2px;
+  animation: dashGrow 1.2s ease-out 0.4s both;
+}
+
+.pathPlane {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  animation: planeMove 1.2s ease-out 0.4s both;
+  filter: drop-shadow(0 0 6px rgba(6, 214, 160, 0.6));
+  z-index: 1;
+}
+
+.pathDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(6, 214, 160, 0.5);
+}
+
+.pathDotLeft {
+  left: -4px;
+}
+
+.pathDotRight {
+  right: -4px;
+}
+
+.duration {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Time Details */
+.timeDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.timeBlock {
+  padding: 24px 32px;
+  position: relative;
+}
+
+.timeBlock:first-child {
+  border-right: 1px solid var(--glass-border);
+}
+
+.timeLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timeValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timezone {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* Meta Row */
+.metaRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.metaItem {
+  padding: 18px 32px;
+}
+
+.metaItem:first-child {
+  border-right: 1px solid var(--glass-border);
+}
+
+.metaLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.metaValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Examples */
+.examplesSection {
+  width: 100%;
+  max-width: 540px;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.examplesTitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.examplesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.exampleChip {
+  padding: 8px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+}
+
+.exampleChip:hover {
+  background: var(--glass-hover);
+  border-color: rgba(6, 214, 160, 0.3);
+  color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 24px 16px 40px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .searchInput {
+    padding: 16px 16px 16px 44px;
+    font-size: 15px;
+  }
+
+  .searchButton {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+
+  .cardHeader {
+    padding: 20px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .routeSection {
+    padding: 24px 20px;
+  }
+
+  .route {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .locationBlockLeft,
+  .locationBlockRight {
+    text-align: center;
+  }
+
+  .flightPath {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .airportCode {
+    font-size: 32px;
+  }
+
+  .timeBlock,
+  .metaItem {
+    padding: 18px 20px;
+  }
+
+  .flightNumber {
+    font-size: 20px;
+  }
+}
